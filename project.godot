@@ -1,0 +1,21 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Advanced Terrain Erosion Filter for Godot + Terrain3D"
+config/description="Port of Rune Skovbo Johansen's Advanced Terrain Erosion Filter Shadertoy to Godot and Terrain3D."
+run/main_scene="res://demo/erosion_preview.tscn"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://addons/terrain_erosion_filter/icon.svg"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"

@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://demo/erosion_preview_demo.gd" id="1_demo"]
+[ext_resource type="Shader" path="res://addons/terrain_erosion_filter/shaders/erosion_preview.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_preview"]
+render_priority = 0
+shader = ExtResource("2_shader")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_terrain"]
+material = SubResource("ShaderMaterial_preview")
+size = Vector2(1000, 1000)
+subdivide_width = 511
+subdivide_depth = 511
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_material"]
+sky_horizon_color = Color(0.64, 0.7, 0.78, 1)
+ground_horizon_color = Color(0.64, 0.7, 0.78, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_material")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.25
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.62, 0.68, 0.76, 1)
+fog_density = 5e-05
+
+[node name="ErosionPreview" type="Node3D"]
+script = ExtResource("1_demo")
+
+[node name="Terrain" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_terrain")
+extra_cull_margin = 500.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.62, -1.1, 0)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 4000.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 40.0
+far = 10000.0
+
+[node name="Help" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 600.0
+offset_bottom = 60.0
+text = "Advanced Terrain Erosion Filter (Rune Skovbo Johansen) - live preview
+Drag to orbit, scroll to zoom, R toggles the ridge map. Edit the Terrain material to tweak."

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ErosionFilterSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/terrain_erosion_filter/erosion_filter_settings.gd" id="1_pdnqa"]
+
+[resource]
+script = ExtResource("1_pdnqa")
+strength = 0.44
+gully_weight = 0.25

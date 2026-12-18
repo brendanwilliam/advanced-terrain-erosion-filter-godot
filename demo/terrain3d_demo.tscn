@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/terrain_erosion_filter/terrain3d_erosion_baker.gd" id="1_6p0xr"]
+[ext_resource type="Resource" path="res://addons/terrain_erosion_filter/presets/shadertoy_default.tres" id="2_ew6bp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qx0ux"]
+
+[sub_resource type="Sky" id="Sky_tx0t1"]
+sky_material = SubResource("ProceduralSkyMaterial_qx0ux")
+
+[sub_resource type="Environment" id="Environment_fhxoi"]
+background_mode = 2
+sky = SubResource("Sky_tx0t1")
+ambient_light_source = 3
+ambient_light_energy = 0.4
+tonemap_mode = 2
+
+[node name="Terrain3DErosionDemo" type="Node3D"]
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+data_directory = "res://demo/terrain_data"
+
+[node name="ErosionBaker" type="Node" parent="." node_paths=PackedStringArray("terrain")]
+script = ExtResource("1_6p0xr")
+terrain = NodePath("../Terrain3D")
+settings = ExtResource("2_ew6bp")
+region_from = Vector2i(-2, -2)
+region_to = Vector2i(1, 1)
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.4535961, 0.5178228, -0.7253345, 0, 0.8138785, 0.58103514, 0.8912074, -0.26355526, 0.3691721, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 3000.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fhxoi")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.90044713, 0.43496552, 0, -0.43496552, 0.90044713, 0, 450, 900)
+far = 8000.0
